@@ -34,7 +34,7 @@ describe('OlxScraperFactory', () => {
     });
 
     it('should create generic scrapers for other domains', () => {
-      const domains: OlxDomain[] = ['olx.bg', 'olx.ro', 'olx.ua'];
+      const domains: OlxDomain[] = ['olx.bg', 'olx.ro', 'olx.ua', 'olx.in'];
 
       domains.forEach(domain => {
         const scraper = factory.createScraper(domain);
@@ -76,7 +76,7 @@ describe('OlxScraperFactory', () => {
     });
 
     it('should work for all supported domains', () => {
-      const domains: OlxDomain[] = ['olx.pt', 'olx.pl', 'olx.bg', 'olx.ro', 'olx.ua'];
+      const domains: OlxDomain[] = ['olx.pt', 'olx.pl', 'olx.bg', 'olx.ro', 'olx.ua', 'olx.in'];
 
       domains.forEach(domain => {
         const scraper = factory.getScraper(domain);
@@ -129,7 +129,7 @@ describe('OlxScraperFactory', () => {
     });
 
     it('should work for all domains', () => {
-      const domains: OlxDomain[] = ['olx.pt', 'olx.pl', 'olx.bg', 'olx.ro', 'olx.ua'];
+      const domains: OlxDomain[] = ['olx.pt', 'olx.pl', 'olx.bg', 'olx.ro', 'olx.ua', 'olx.in'];
 
       domains.forEach((domain, index) => {
         if (index < 3) {
@@ -171,13 +171,14 @@ describe('OlxScraperFactory', () => {
 
   describe('Domain configuration validation', () => {
     it('should ensure scrapers have correct domain configurations', () => {
-      const domains: OlxDomain[] = ['olx.pt', 'olx.pl', 'olx.bg', 'olx.ro', 'olx.ua'];
+      const domains: OlxDomain[] = ['olx.pt', 'olx.pl', 'olx.bg', 'olx.ro', 'olx.ua', 'olx.in'];
       const expectedBases = {
         'olx.pt': 'https://www.olx.pt',
         'olx.pl': 'https://www.olx.pl',
         'olx.bg': 'https://www.olx.bg',
         'olx.ro': 'https://www.olx.ro',
         'olx.ua': 'https://www.olx.ua',
+        'olx.in': 'https://www.olx.in',
       };
 
       domains.forEach(domain => {
@@ -193,7 +194,7 @@ describe('OlxScraperFactory', () => {
     });
 
     it('should ensure scrapers have working validateQuery method', () => {
-      const domains: OlxDomain[] = ['olx.pt', 'olx.pl', 'olx.bg', 'olx.ro', 'olx.ua'];
+      const domains: OlxDomain[] = ['olx.pt', 'olx.pl', 'olx.bg', 'olx.ro', 'olx.ua', 'olx.in'];
 
       domains.forEach(domain => {
         const scraper = factory.createScraper(domain);
@@ -220,7 +221,7 @@ describe('OlxScraperFactory', () => {
     });
 
     it('should handle multiple domains efficiently', () => {
-      const domains: OlxDomain[] = ['olx.pt', 'olx.pl', 'olx.bg', 'olx.ro', 'olx.ua'];
+      const domains: OlxDomain[] = ['olx.pt', 'olx.pl', 'olx.bg', 'olx.ro', 'olx.ua', 'olx.in'];
 
       // Create all scrapers multiple times
       for (let i = 0; i < 5; i++) {

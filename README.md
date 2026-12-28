@@ -14,6 +14,7 @@ It uses plain HTTP with one request per call. There is no browser to install, no
 | `olx.bg` | Bulgaria | BGN |
 | `olx.ro` | Romania | RON |
 | `olx.ua` | Ukraine | UAH |
+| `olx.in` | India | INR |
 
 ## Install
 
@@ -57,6 +58,7 @@ The file is in `%APPDATA%\Claude\` on Windows and `~/Library/Application Support
 Ask in plain language:
 
 - "Find iPhones in Lisboa on OLX Portugal between 100 and 300 euros, cheapest first."
+- "Find a used Royal Enfield in Navi Mumbai on OLX India under 1.5 lakh."
 - "Search OLX Poland for a telefon in Warszawa and show me the details of the first result."
 
 ## Tools
@@ -67,10 +69,10 @@ Needs `domain` and at least one of `query`, `category` or `location`.
 
 | Parameter | Default | Description |
 | --- | --- | --- |
-| `domain` | required | One of the five sites above |
+| `domain` | required | One of the six sites above |
 | `query` | | Search text, up to 100 characters |
-| `category` | | Category path from an OLX URL, e.g. `tecnologia-e-informatica` |
-| `location` | | City or region, e.g. `lisboa` |
+| `category` | | Category path from an OLX URL, e.g. `tecnologia-e-informatica`, or `mobile-phones` on `olx.in` |
+| `location` | | City or region, e.g. `lisboa` or `navi-mumbai` |
 | `minPrice`, `maxPrice` | | Price range in the site's currency |
 | `sortBy` | `relevance` | `relevance`, `date`, `price-asc` or `price-desc` |
 | `page` | `1` | Page number |
@@ -101,7 +103,7 @@ Needs `domain` and at least one of `query`, `category` or `location`.
 | Parameter | Default | Description |
 | --- | --- | --- |
 | `domain` | required | The site the listing is on |
-| `listingId` | required | The `id` from a search, or the part after `ID` in a listing URL |
+| `listingId` | required | The `id` from a search, or the part after `ID` (`iid-` on `olx.in`) in a listing URL |
 | `includeImages` | `true` | Include all photo URLs |
 | `includeSellerInfo` | `true` | Include seller name, business flag and member since date |
 
@@ -113,7 +115,9 @@ OLX pages carry the data they are rendered from as embedded JSON. The server req
 
 ## Limits
 
-- OLX serves at most 25 pages per search, even when `totalCount` is higher.
+- OLX serves at most 25 pages per search (250 on `olx.in`), even when `totalCount` is higher.
+- `olx.in` returns up to 40 listings per page and accepts search text in Latin letters only.
+- If an `olx.in` neighbourhood name exists in several cities, pass it with its id from the URL, e.g. `andheri-west_g5371507`.
 - With an explicit sort, promoted ads are listed after the sorted results, because OLX does not sort them.
 - `seller.verified` means the seller has a business account. OLX does not expose phone numbers here.
 - Results linking to partner sites cannot be opened with `getListingDetails`.
@@ -126,7 +130,7 @@ Use it at a reasonable rate and follow OLX's terms. This project is not affiliat
 ```bash
 npm run dev         # run from source
 npm test            # unit tests, no network
-npm run test:live   # build and check all five live sites
+npm run test:live   # build and check all six live sites
 npm run lint
 npm run type-check
 ```

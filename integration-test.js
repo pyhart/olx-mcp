@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-/** Live check: drives the built server over stdio against all five OLX domains. */
+/** Live check: drives the built server over stdio against all six OLX domains. */
 
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
@@ -34,6 +34,7 @@ const queries = {
   'olx.bg': 'телефон',
   'olx.ro': 'telefon',
   'olx.ua': 'телефон',
+  'olx.in': 'iphone',
 };
 
 await Promise.all([
@@ -59,6 +60,21 @@ await Promise.all([
       limit: 5,
     });
     if (!data.listings.length) throw new Error('no listings');
+    return `${data.listings.map(l => `${l.price} (${l.location})`).join(' | ')} in ${ms}ms`;
+  }),
+  check('olx.in category, location, price, sort', async () => {
+    const { data, ms } = await call('searchListings', {
+      domain: 'olx.in',
+      query: 'iphone',
+      category: 'mobile-phones',
+      location: 'Navi Mumbai',
+      minPrice: 10000,
+      maxPrice: 30000,
+      sortBy: 'price-asc',
+      limit: 5,
+    });
+    if (!data.listings.length) throw new Error('no listings');
+    if (!data.listings.every(l => l.location.includes('Navi Mumbai'))) throw new Error('wrong city');
     return `${data.listings.map(l => `${l.price} (${l.location})`).join(' | ')} in ${ms}ms`;
   }),
 ]);

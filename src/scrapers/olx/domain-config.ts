@@ -140,6 +140,24 @@ export const OLX_DOMAIN_CONFIGS: Record<OlxDomain, DomainConfig> = {
       ...COMMON_URL_PARAMS,
     },
   },
+
+  // A different platform; OLXINScraper builds its search URLs.
+  'olx.in': {
+    domain: 'olx.in',
+    baseUrl: 'https://www.olx.in',
+    currency: 'INR',
+    language: 'en',
+    urlPatterns: {
+      ...COMMON_URL_PARAMS,
+      listingPath: '/item/iid-',
+      searchPath: buildSearchPath('/'),
+      sortParams: {
+        date: 'desc-creation',
+        'price-asc': 'asc-price',
+        'price-desc': 'desc-price',
+      },
+    },
+  },
 };
 
 export const getDomainConfig = (domain: OlxDomain): DomainConfig => {

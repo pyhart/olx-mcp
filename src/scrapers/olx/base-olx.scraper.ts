@@ -46,7 +46,10 @@ export abstract class BaseOlxScraper extends HttpScraper<SearchFilters, SearchRe
     }
   }
 
-  private async performSearch(filters: SearchFilters, signal?: AbortSignal): Promise<SearchResult> {
+  protected async performSearch(
+    filters: SearchFilters,
+    signal?: AbortSignal
+  ): Promise<SearchResult> {
     const html = await this.fetchHtml(this.buildSearchUrl(filters), signal);
     const data = parsePageState(html).listing?.listing;
     if (!data?.ads) {

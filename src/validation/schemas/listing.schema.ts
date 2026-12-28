@@ -2,13 +2,15 @@ import { z } from 'zod';
 
 export const SearchListingsArgsSchema = z
   .object({
-    domain: z.enum(['olx.pt', 'olx.pl', 'olx.bg', 'olx.ro', 'olx.ua']),
+    domain: z.enum(['olx.pt', 'olx.pl', 'olx.bg', 'olx.ro', 'olx.ua', 'olx.in']),
     query: z.string().min(1).max(100).optional(),
     category: z
       .string()
       .optional()
-      .describe('Category path from an OLX URL, e.g. "tecnologia-e-informatica" on olx.pt'),
-    location: z.string().optional().describe('City or region name, e.g. "lisboa"'),
+      .describe(
+        'Category path from an OLX URL, e.g. "tecnologia-e-informatica" on olx.pt or "mobile-phones" on olx.in'
+      ),
+    location: z.string().optional().describe('City or region name, e.g. "lisboa" or "mumbai"'),
     minPrice: z.number().min(0).optional(),
     maxPrice: z.number().min(0).optional(),
     page: z.number().int().min(1).default(1),
@@ -27,7 +29,7 @@ export const SearchListingsArgsSchema = z
 export type SearchListingsArgs = z.infer<typeof SearchListingsArgsSchema>;
 
 export const GetListingDetailsArgsSchema = z.object({
-  domain: z.enum(['olx.pt', 'olx.pl', 'olx.bg', 'olx.ro', 'olx.ua']),
+  domain: z.enum(['olx.pt', 'olx.pl', 'olx.bg', 'olx.ro', 'olx.ua', 'olx.in']),
   // Rejects path and selector metacharacters (quotes, slashes, whitespace, ?, #)
   // that have no place in an OLX id. The id is also encoded before it reaches a
   // URL; this is the outer guard.

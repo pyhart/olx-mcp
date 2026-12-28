@@ -1,6 +1,6 @@
 {
   "name": "olx-mcp",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
@@ -46,11 +46,12 @@
     "marketplace",
     "europe",
     "portugal",
-    "poland"
+    "poland",
+    "india"
   ],
   "author": "pyhart",
   "license": "MIT",
-  "description": "Fast MCP server for searching OLX listings in Portugal, Poland, Bulgaria, Romania and Ukraine. Plain HTTP, no browser.",
+  "description": "Fast MCP server for searching OLX listings in Portugal, Poland, Bulgaria, Romania, Ukraine and India. Plain HTTP, no browser.",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/pyhart/olx-mcp.git"

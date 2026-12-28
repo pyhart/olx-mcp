@@ -2,6 +2,7 @@ import { OlxDomain } from '../../core/types.js';
 import { BaseOlxScraper } from './base-olx.scraper.js';
 import { OLXPTScraper } from './olx-pt.scraper.js';
 import { OLXPLScraper } from './olx-pl.scraper.js';
+import { OLXINScraper } from './olx-in.scraper.js';
 
 export class OlxScraperFactory {
   private readonly scrapers = new Map<OlxDomain, BaseOlxScraper>();
@@ -32,6 +33,9 @@ export class OlxScraperFactory {
         break;
       case 'olx.ua':
         scraper = new GenericOlxScraper('olx.ua');
+        break;
+      case 'olx.in':
+        scraper = new OLXINScraper();
         break;
       default:
         throw new Error(`Unsupported OLX domain: ${domain}`);
