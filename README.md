@@ -143,9 +143,6 @@ src/
 
 To debug the protocol: `npx @modelcontextprotocol/inspector node dist/index.js`
 
-## Credits
-
-Based on [l-margiela/olx-mcp](https://github.com/l-margiela/olx-mcp) by Łukasz Margiela. This version replaces its Playwright scraping with HTTP requests.
 
 ## License
 
