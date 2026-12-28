@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "olx-mcp": {
+      "command": "node",
+      "args": ["/absolute/path/to/olx-mcp/dist/index.js"]
+    }
+  }
+}
